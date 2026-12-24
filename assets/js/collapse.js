@@ -15,12 +15,12 @@ function collapsePortfolio(fromFace){
     if(r.width<30||r.right<0||r.left>W)return;
     var c=document.createElement('div');c.className='cl-card';
     c.style.width=r.width+'px';c.style.height=r.height+'px';c.style.background=f.style.background;
-    var media=f.querySelector('video,img.active,img.face-img,img');
-    if(media){var m=media.cloneNode(true);m.removeAttribute('class');m.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;';if(m.tagName==='VIDEO'){m.muted=true;m.autoplay=true;m.loop=true;m.playsInline=true;}c.appendChild(m);if(m.play)m.play().catch(function(){});}
+    var media=f.querySelector('.face-media');
+    if(media){var m=media.cloneNode(true);c.appendChild(m);var v=m.querySelector('video');if(v){v.muted=true;v.playsInline=true;if(v.getAttribute('src'))play(v);}}
     parts.push({el:c,r:r,isFrom:f===fromFace});
   });
   // 2) Schrift: Name, Info, Uhr, Footer
-  ['#nameLink','#infoLink','#clock','.f-left p','.f-left a','.f-right a'].forEach(function(sel){
+  ['#nameLink','#infoLink','#clock','#cap .cap-t','.f-left p','.f-left a','.f-right a'].forEach(function(sel){
     document.querySelectorAll(sel).forEach(function(n){
       var r=n.getBoundingClientRect();if(r.width<4||r.height<4)return;
       var cs=getComputedStyle(n);var c=document.createElement('div');c.className='cl-txt';c.textContent=n.childNodes[0]?n.childNodes[0].textContent:n.textContent;
@@ -57,7 +57,6 @@ function collapsePortfolio(fromFace){
   var mouse=M.Mouse.create(layer);mouse.pixelRatio=1;
   var mc=M.MouseConstraint.create(engine,{mouse:mouse,constraint:{stiffness:.18,damping:.1}});
   M.Composite.add(engine.world,mc);
-  layer.addEventListener('mousemove',function(e){cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';});
 
   // Blitz + Wackler
   document.body.classList.add('cl-shake');setTimeout(function(){document.body.classList.remove('cl-shake');},500);
@@ -75,7 +74,6 @@ function collapsePortfolio(fromFace){
     var bar=document.createElement('div');bar.id='cl-bar';
     bar.innerHTML='<button id="cl-rebuild">Rebuild</button><button id="cl-zoom">Endless zoom &rarr;</button>';
     layer.appendChild(bar);
-    bar.querySelectorAll('button').forEach(function(btn){btn.addEventListener('mouseenter',function(){cur.classList.add('link');});btn.addEventListener('mouseleave',function(){cur.classList.remove('link');});});
     document.getElementById('cl-rebuild').onclick=function(){
       // Teile fliegen zurück an ihren Platz, dann ist alles wie vorher
       M.Composite.remove(engine.world,mc);
@@ -89,7 +87,7 @@ function collapsePortfolio(fromFace){
         if(k<1)requestAnimationFrame(back);else restore();
       })(t0);
     };
-    document.getElementById('cl-zoom').onclick=function(){restore();openProject(PROJECTS.find(function(x){return x.id==='little-game';}),null);};
+    document.getElementById('cl-zoom').onclick=function(){restore();openSlug('little-game');};
   },2800);
   function restore(){
     layer.remove();collapsed=false;
