@@ -1,7 +1,8 @@
 /* ═══ Projekte: Inhalte der Karten und Projektseiten ═══
    slug    → Adresse, z. B. oussamaelhamli.com/georgia/ (alte Links mit # gehen weiter)
+   google  → eigener Titel für Google und Link-Vorschau (sonst title + sub)
    desc    → Text unter dem Link bei Google und in Link-Vorschauen
-   Nach Änderungen an slug, title, sub, desc oder media: node tools/pages.mjs
+   Nach Änderungen an slug, title, sub, google, desc oder media: node tools/pages.mjs
    face    → was auf der Karte im Ring läuft: video | pairs (Bildpaare) | slides | still
    media   → Bilder/Videos der Projektseite (t = kleine Fassung für Karte und Handy)
    draft   → true: Projekt ist angelegt, aber nicht zu sehen */
@@ -44,7 +45,8 @@ const PROJECTS = [
   },
   {
     id: 'georgia', slug: 'georgia', title: 'Georgia\nBar', sub: 'Brand Identity & Social Content', bg: '#0e0e0e',
-    desc: 'Brand identity for Georgia Bar: logo, patterns, print, website and weekly social content. Design by Oussama El Hamli, Berlin.',
+    google: 'Georgia Bar Berlin: Branding & Design — Oussama El Hamli',
+    desc: 'Georgia Bar Berlin: logo, patterns, menu, print, website and weekly social content. Branding and design by Oussama El Hamli.',
     face: 'slides', still: A + 'web/t/georgia-bar_07.webp',
     client: 'Georgia Bar', year: '2024 –',
     body: 'The redesign of this bar aimed to combine modern aesthetics with luxurious elegance and create an inviting yet exclusive atmosphere. A central element of the redesign was the further development of the logo, which served as inspiration for abstract shapes and patterns, giving the space a mysterious and elegant effect. The redesign honors the history of the bar while simultaneously appealing to a new generation of guests. The collaboration continues as an ongoing content practice—each week\'s line-up translated into a consistent rhythm of stories and feed posts, keeping the bar\'s presence online as composed as the space itself.',
@@ -94,4 +96,4 @@ const PROJECTS = [
   }
 ].filter(p => !p.draft);
 
-const pageTitle = p => p.title.replace('\n', ' ') + ': ' + p.sub + ' — Oussama El Hamli';
+const pageTitle = p => p.google || p.title.replace('\n', ' ') + ': ' + p.sub + ' — Oussama El Hamli';
