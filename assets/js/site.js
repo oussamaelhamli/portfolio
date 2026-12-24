@@ -9,7 +9,7 @@ const $ = id => document.getElementById(id);
 const cur = $('cur'), scene = $('scene'), camera = $('camera'), ring = $('ring');
 const ovEl = $('overlay'), closeBtn = $('close-btn'), navProject = $('nav-project');
 const nav = document.querySelector('nav'), footer = document.querySelector('footer'), clock = $('clock'), cap = $('cap');
-const HOME_TITLE = document.title;
+const HOME_TITLE = document.querySelector('h1').textContent;
 
 const name1 = proj => proj.title.replace('\n', ' ');
 const isPhone = () => innerWidth <= 600;
@@ -154,7 +154,7 @@ function setCaption(i) {
   const first = capIndex < 0; capIndex = i;
   const write = () => {
     const p = PROJECTS[capIndex];
-    cap.href = '#' + p.slug;
+    cap.href = '/' + p.slug + '/';
     cap.querySelector('.cap-n').textContent = String(capIndex + 1).padStart(2, '0') + ' / ' + String(N).padStart(2, '0');
     cap.querySelector('.cap-t').textContent = name1(p);
     cap.querySelector('.cap-s').textContent = p.sub;
@@ -289,8 +289,8 @@ function activate(f) {
 }
 
 function setAddress(slug) {
-  if (history.state && history.state.ov) history.replaceState({ ov: 1 }, '', '#' + slug);
-  else history.pushState({ ov: 1 }, '', '#' + slug);
+  if (history.state && history.state.ov) history.replaceState({ ov: 1 }, '', '/' + slug + '/');
+  else history.pushState({ ov: 1 }, '', '/' + slug + '/');
 }
 // Gemeinsamer Rahmen für Projekt, Info und Impressum
 function fill(slug, label, builder) {
@@ -325,9 +325,9 @@ function showProject(proj, face) {
   fill(proj.slug, name1(proj), () => {
     buildProject(proj, face);
     ovEl.appendChild(finaleEl(proj));
-    ovEl.querySelectorAll('img:not([alt]),img[alt=""]').forEach((im, i) => { im.alt = name1(proj) + ' — ' + (i + 1); });
+    ovEl.querySelectorAll('img:not([alt]),img[alt=""]').forEach((im, i) => { im.alt = name1(proj) + ' (' + proj.sub + '), Oussama El Hamli — ' + (i + 1); });
   });
-  openProj = proj;
+  openProj = proj; document.title = pageTitle(proj);
   ovEl.querySelectorAll('.ov-content [data-n]').forEach(x => countUp(x, +x.dataset.n));
   if (face) flyIn(face);
 }
@@ -377,7 +377,8 @@ function finishClose() {
   if (!isOpen) navProject.textContent = '';
 }
 
-/* Adressen: #georgia, #info … lassen sich verschicken; Vor/Zurück im Browser funktioniert */
+/* Adressen: /georgia/, /info/ … sind echte Seiten (tools/pages.mjs); alte Links mit # gehen weiter */
+const slugNow = () => location.hash.slice(1) || location.pathname.split('/')[1];
 function openSlug(slug) {
   const p = PROJECTS.find(x => x.slug === slug);
   if (p) { if (isOpen) showProject(p); else openProject(p); return true; }
@@ -385,9 +386,10 @@ function openSlug(slug) {
   if (slug === 'imprint') { openImprint(); return true; }
   return false;
 }
-addEventListener('popstate', () => { if (!(location.hash && openSlug(location.hash.slice(1))) && isOpen) closeProject(true); });
+addEventListener('popstate', () => { if (!openSlug(slugNow()) && isOpen) closeProject(true); });
 
 closeBtn.addEventListener('click', () => closeProject());
+ovEl.addEventListener('click', e => { const a = e.target.closest('.info-link'); if (a && openSlug(a.pathname.split('/')[1])) e.preventDefault(); });
 $('nameLink').addEventListener('click', e => { e.preventDefault(); closeProject(); });
 $('infoLink').addEventListener('click', e => { e.preventDefault(); openInfo(); });
 $('impressumLink').addEventListener('click', e => { e.preventDefault(); openImprint(); });
@@ -470,7 +472,7 @@ const AVAILABLE = '<p class="ov-desc tight">Art Direction, Social Content &amp; 
 function finaleEl(proj) {
   const next = PROJECTS[(PROJECTS.indexOf(proj) + 1) % N];
   const f = el('section', 'ov-finale', '<span class="ov-lbl">Next Project</span>'
-    + '<a href="#' + next.slug + '" class="ov-next">' + esc(name1(next)) + ' &rarr;</a>'
+    + '<a href="/' + next.slug + '/" class="ov-next">' + esc(name1(next)) + ' &rarr;</a>'
     + '<div class="ov-cta"><div><span class="ov-lbl">Available For</span>' + AVAILABLE + '</div>'
     + '<div><span class="ov-lbl">Contact</span><a class="ov-mail" href="mailto:elhamli@outlook.de">elhamli@outlook.de</a></div></div>');
   f.querySelector('.ov-next').addEventListener('click', e => { e.preventDefault(); showProject(next); });
@@ -485,7 +487,7 @@ function openInfo() {
     ovEl.appendChild(el('div', 'ov-info-layout', '<div class="ov-info-left">'
       + '<p class="ov-desc info-lead">I am a communication designer and art director in Berlin, working on new forms of spatial and media design. I develop visual concepts and interactive experiences that combine design and technology, driven by an interest in future topics, digital processes and immersive narratives.</p>'
       + block('Experience', entry('Art Director', 'DANGEROUS — 2026–') + entry('Graphic &amp; Content Creation', 'Scholz &amp; Friends — 2022–2025') + entry('Content Creation', 'Freelancer — 2023–2025'))
-      + block('Awards', entry('<a class="info-link" href="#graphic">BIAH International Poster Competition</a>', 'Selected &amp; Exhibited — 2026') + entry('Anfachen Award', '2025') + entry('DSW Competition', '2022'))
+      + block('Awards', entry('<a class="info-link" href="/graphic/">BIAH International Poster Competition</a>', 'Selected &amp; Exhibited — 2026') + entry('Anfachen Award', '2025') + entry('DSW Competition', '2022'))
       + block('Available For', AVAILABLE)
       + block('Contact', '<a class="ov-mail" href="mailto:elhamli@outlook.de">elhamli@outlook.de</a>')
       + '</div><div class="ov-info-right"><canvas id="portrait-canvas" role="img" aria-label="Portrait of Oussama El Hamli"></canvas></div>'));
@@ -524,7 +526,7 @@ addEventListener('resize', () => {
 });
 document.addEventListener('DOMContentLoaded', () => { // läuft, sobald auch cases.js geladen ist
   build();
-  const slug = location.hash.slice(1);
-  if (slug && !(history.state && history.state.ov)) history.replaceState(null, '', location.pathname); // damit „Zurück“ zum Ring führt
+  const slug = slugNow();
+  if (slug && !(history.state && history.state.ov)) history.replaceState(null, '', '/'); // damit „Zurück“ zum Ring führt
   if (!slug || !openSlug(slug)) startIntro(runIntro);
 });

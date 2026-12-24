@@ -19,7 +19,8 @@ body{width:100%;height:var(--vh);overflow:hidden;background:#fff;font-family:"Ra
 img,video{-webkit-user-drag:none;}
 button{font-family:inherit;}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
-.nojs{position:fixed;left:var(--pad);top:50%;font-size:13px;color:#888;}
+.nojs{position:fixed;inset:110px var(--pad) 70px;overflow:auto;max-width:560px;font-size:13px;line-height:1.85;color:#888;}
+.nojs a{color:inherit;}
 :focus-visible{outline:1px solid var(--ink);outline-offset:6px;}
 #overlay:focus{outline:none;}
 

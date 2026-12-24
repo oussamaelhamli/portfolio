@@ -28,7 +28,7 @@ function mediaGrid(proj){
     }else{
       const p=document.createElement('img');p.width=m.w;p.height=m.h;p.loading='lazy';p.decoding='async'; // Maße vorab: nichts springt beim Laden
       if(m.t){p.srcset=m.t+' 640w, '+m.src+' '+Math.max(m.w,641)+'w';p.sizes='50vw';}
-      p.src=m.src;item.appendChild(p);if(m.bg)item.style.background=m.bg;
+      p.src=m.src;item.appendChild(p);if(m.bg)item.style.background=m.bg;if(m.alt)p.alt=m.alt;
     }
     grid.appendChild(item);
   });
