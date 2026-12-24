@@ -132,6 +132,8 @@ footer a:hover{color:var(--ink);}
 .info-lead{font-size:14px;color:var(--ink);line-height:1.9;margin-bottom:56px;}
 .info-block{margin-bottom:28px;}
 .info-block:last-child{margin-bottom:0;}
+.info-link{color:inherit;text-decoration:underline;text-decoration-color:#d5d5d5;text-underline-offset:4px;transition:opacity .2s;}
+.info-link:hover{opacity:.5;}
 
 /* ── Impressum ── */
 .ov-content.imprint{position:relative;top:0;max-width:720px;padding-top:192px;user-select:text;-webkit-user-select:text;}

@@ -1,10 +1,11 @@
 /* ═══ Projekte: Inhalte der Karten und Projektseiten ═══
    slug    → Adresse, z. B. oussamaelhamli.com/#georgia
    face    → was auf der Karte im Ring läuft: video | pairs (Bildpaare) | slides | still
-   media   → Bilder/Videos der Projektseite (t = kleine Fassung für Karte und Handy) */
+   media   → Bilder/Videos der Projektseite (t = kleine Fassung für Karte und Handy)
+   draft   → true: Projekt ist angelegt, aber nicht zu sehen */
 const A = 'assets/images/';
 
-const poster = (n, w, h) => ({ type: 'img', src: A + 'web/grafik_' + n + '.webp', t: A + 'web/t/grafik_' + n + '.webp', w, h });
+const poster = (n, w, h, bg) => { const f = (/^\d/.test(n) ? 'grafik_' : '') + n + '.webp'; return { type: 'img', src: A + 'web/' + f, t: A + 'web/t/' + f, w, h, bg }; }; // bg: füllt den Rest, wenn der Nachbar höher ist
 const page = n => ({ type: 'img', src: A + 'kalender/kalender_' + n + '.jpg', t: A + 'web/t/kalender_' + n + '.webp', w: 1132, h: 1600 });
 const film = (src, ar, sound) => ({ type: 'video', src: A + src, ar, sound: !!sound });
 
@@ -26,11 +27,14 @@ const PROJECTS = [
     client: 'Various', year: '2020 –',
     body: 'A curated selection of posters that engage with visual communication, social criticism, and speculative aesthetics. Each poster is understood as a visual statement—partly political, partly poetic—reflecting themes such as perception, control, and emotion. The collection combines competition entries, client commissions, and personal works. All works share an interest in composition, materiality, and the tension between analog and digital formal languages.',
     media: [
-      poster('02', 1024, 1536), poster('03', 800, 1133), poster('04', 1024, 1536), poster('05', 1024, 1536),
+      poster('02', 1024, 1536), poster('03', 800, 1133),
+      poster('poster_construction', 1638, 2379), poster('poster_mend', 1400, 1980, '#a7712f'), // BIAH 2026
+      poster('04', 1024, 1536), poster('05', 1024, 1536),
       poster('06', 1701, 2401), poster('07', 1701, 2401), poster('14', 975, 1476), poster('15', 1200, 1546),
       poster('16', 564, 879), poster('17', 558, 792), poster('18', 528, 653), poster('26', 1800, 2540),
       poster('27', 1800, 2477), poster('28', 1024, 1536), poster('29', 859, 1209), poster('33', 864, 1184),
-      poster('34', 864, 1184), poster('35', 864, 1184), poster('36', 864, 1184)
+      poster('34', 864, 1184), poster('35', 864, 1184), poster('36', 864, 1184),
+      poster('pera_02', 1700, 2079, '#c32d02'), poster('pera_03', 1700, 2385), poster('pera_04', 1700, 2385) // Pera Maison
     ]
   },
   {
@@ -43,7 +47,7 @@ const PROJECTS = [
     ]
   },
   {
-    id: 'dangerous-web', slug: 'dangerous', title: 'Dangerous\nWebsite', sub: 'Web Design — in progress', bg: '#f7f7f7',
+    id: 'dangerous-web', draft: true, slug: 'dangerous', title: 'Dangerous\nWebsite', sub: 'Web Design — in progress', bg: '#f7f7f7',
     face: 'still', still: A + 'dangerous/cover.jpg',
     client: 'DANGEROUS Werbeagentur', year: '2026',
     body: 'The new website for DANGEROUS Werbeagentur, Berlin.', media: []
@@ -78,4 +82,4 @@ const PROJECTS = [
       film('animation/animation_04.mp4', '1280/720', true)
     ]
   }
-];
+].filter(p => !p.draft);

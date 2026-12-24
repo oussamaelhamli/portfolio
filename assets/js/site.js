@@ -466,7 +466,7 @@ function muteBtn(v) {
   return b;
 }
 
-const AVAILABLE = '<p class="ov-desc tight">Social Content for Bars &amp; Venues</p><p class="ov-desc soft">Berlin — ongoing or per project</p>';
+const AVAILABLE = '<p class="ov-desc tight">Art Direction, Social Content &amp; Print</p><p class="ov-desc soft">For venues, culture and brands — ongoing or per project</p>';
 function finaleEl(proj) {
   const next = PROJECTS[(PROJECTS.indexOf(proj) + 1) % N];
   const f = el('section', 'ov-finale', '<span class="ov-lbl">Next Project</span>'
@@ -483,9 +483,9 @@ const block = (label, html) => '<section class="info-block"><span class="ov-lbl"
 function openInfo() {
   fill('info', 'Info', () => {
     ovEl.appendChild(el('div', 'ov-info-layout', '<div class="ov-info-left">'
-      + '<p class="ov-desc info-lead">With a focus on new forms of spatial and media design. I develop visual concepts and interactive experiences that combine design and technology. With a strong interest in future topics, digital processes, and immersive narratives.</p>'
+      + '<p class="ov-desc info-lead">I am a communication designer and art director in Berlin, working on new forms of spatial and media design. I develop visual concepts and interactive experiences that combine design and technology, driven by an interest in future topics, digital processes and immersive narratives.</p>'
       + block('Experience', entry('Art Director', 'DANGEROUS — 2026–') + entry('Graphic &amp; Content Creation', 'Scholz &amp; Friends — 2022–2025') + entry('Content Creation', 'Freelancer — 2023–2025'))
-      + block('Awards', entry('BIAH International Poster Competition', 'Selected &amp; Exhibited — 2026') + entry('Anfachen Award', '2025') + entry('DSW Competition', '2022'))
+      + block('Awards', entry('<a class="info-link" href="#graphic">BIAH International Poster Competition</a>', 'Selected &amp; Exhibited — 2026') + entry('Anfachen Award', '2025') + entry('DSW Competition', '2022'))
       + block('Available For', AVAILABLE)
       + block('Contact', '<a class="ov-mail" href="mailto:elhamli@outlook.de">elhamli@outlook.de</a>')
       + '</div><div class="ov-info-right"><canvas id="portrait-canvas" role="img" aria-label="Portrait of Oussama El Hamli"></canvas></div>'));
